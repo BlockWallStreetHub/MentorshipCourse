@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Foundations: Wallets, Keys &amp; Ecosystems | Block Wall Street</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a1128'/%3E%3Crect x='10' y='38' width='10' height='16' fill='%23d4a843'/%3E%3Crect x='27' y='26' width='10' height='28' fill='%23d4a843'/%3E%3Crect x='44' y='12' width='10' height='42' fill='%23d4a843'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1128;--navy2:#111c3d;--navy3:#1a2850;--gold:#d4a843;--gold2:#f0cf7a;--text:#e8ecf7;--mute:#9aa6c7;--ok:#3ecf8e;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--text);font-family:'Barlow',sans-serif;font-size:18px;line-height:1.65}
+h1,h2,h3{font-family:'Bebas Neue',sans-serif;letter-spacing:1px;font-weight:400;margin:0 0 .4em}
+h1{font-size:3.2rem;color:var(--gold)}h2{font-size:2.3rem;color:var(--gold)}h3{font-size:1.5rem;color:var(--gold2)}
+header{background:linear-gradient(135deg,var(--navy2),var(--navy));border-bottom:2px solid var(--gold);padding:28px 20px;text-align:center}
+header p{color:var(--mute);margin:.2em 0}
+nav{position:sticky;top:0;z-index:5;background:var(--navy2);border-bottom:1px solid var(--navy3);display:flex;flex-wrap:wrap;gap:6px;padding:10px;justify-content:center}
+nav button{background:var(--navy3);color:var(--text);border:1px solid transparent;border-radius:6px;padding:7px 12px;font:600 14px 'Barlow';cursor:pointer}
+nav button.active{border-color:var(--gold);color:var(--gold)}
+nav button.done::after{content:" ✓";color:var(--ok)}
+main{max-width:860px;margin:0 auto;padding:26px 18px 80px}
+.card{background:var(--navy2);border:1px solid var(--navy3);border-radius:10px;padding:20px 22px;margin:18px 0}
+.tip{border-left:4px solid var(--gold);background:var(--navy3);padding:12px 16px;border-radius:6px;margin:16px 0}
+.warn{border-left:4px solid var(--bad);background:#2a1620;padding:12px 16px;border-radius:6px;margin:16px 0}
+.try{border-left:4px solid var(--ok);background:#10281f;padding:12px 16px;border-radius:6px;margin:16px 0}
+.tip b,.warn b,.try b{font-family:'DM Mono',monospace;font-size:.8em;text-transform:uppercase;letter-spacing:1px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:16px}
+th,td{border:1px solid var(--navy3);padding:8px 10px;text-align:left}th{background:var(--navy3);color:var(--gold)}
+code{font-family:'DM Mono',monospace;background:var(--navy3);padding:1px 6px;border-radius:4px;color:var(--gold2)}
+button.main{background:var(--gold);color:var(--navy);border:0;border-radius:8px;padding:12px 22px;font:700 17px 'Barlow';cursor:pointer;margin:6px 6px 6px 0}
+button.main:hover{background:var(--gold2)}button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.q{margin:18px 0;padding-bottom:10px;border-bottom:1px solid var(--navy3)}
+.q p{font-weight:600;margin:0 0 8px}
+.q label{display:block;padding:8px 12px;margin:5px 0;background:var(--navy3);border-radius:6px;cursor:pointer;border:1px solid transparent}
+.q label:hover{border-color:var(--gold)}
+.q label.right{border-color:var(--ok);background:#10281f}.q label.wrong{border-color:var(--bad);background:#2a1620}
+.q .why{display:none;color:var(--mute);font-size:15px;margin-top:6px}
+.score{font-family:'Bebas Neue';font-size:2rem;color:var(--gold)}
+input[type=text],input[type=email]{width:100%;max-width:420px;padding:10px;border-radius:6px;border:1px solid var(--gold);background:var(--navy);color:var(--text);font:18px 'Barlow'}
+.hide{display:none}
+#cert{background:#fffdf4;color:#1a1a1a;border:10px double var(--gold);padding:40px 24px;text-align:center;border-radius:6px}
+#cert h1{color:#8a6a1a;font-size:3rem}#cert h2{color:#0a1128;font-size:2.4rem;margin:.2em 0}
+#cert .sm{font-family:'DM Mono';font-size:13px;color:#555}
+.bar{height:8px;background:var(--navy3);border-radius:4px;overflow:hidden;margin:6px 0 0}.bar i{display:block;height:100%;background:var(--gold);width:0}
+@media print{body{background:#fff}header,nav,.noprint{display:none!important}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="noprint">
+<p style="font-family:'DM Mono';letter-spacing:3px;color:var(--gold);font-size:13px">BLOCK WALL STREET · MENTORSHIP COURSE</p>
+<h1>Crypto Foundations</h1>
+<p>Wallets, Keys &amp; Ecosystems — build it yourself, step by step</p>
+<div class="bar" style="max-width:420px;margin:12px auto 0"><i id="prog"></i></div>
+</header>
+<nav id="nav" class="noprint"></nav>
+<main id="main"></main>
+
+<script>
+/* ====== SETTINGS ====== */
+const WEB3FORMS_KEY = "PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE"; // grades are emailed to blockwallstreet638@gmail.com via your Web3Forms key
+const PASS = 70;
+
+/* ====== COURSE CONTENT ====== */
+const sections = [
+{ title:"1. The Big Picture", html:`
+<h2>The Big Picture</h2>
+<p>Before touching a single wallet, get the mindset right. This is <b>not</b> a get-rich-quick or day-trading course. It is a course about building a <b>generational wealth flywheel</b> for where finance is heading.</p>
+<div class="card"><h3>Core ideas</h3>
+<ul>
+<li><b>It's a lifestyle, not a one-two-three trick.</b> You don't "learn to trade, then you're set." You build habits, systems and knowledge over time.</li>
+<li><b>Generational wealth is the goal.</b> The focus is building something that can be passed down, not just spending money.</li>
+<li><b>It's bigger than trading.</b> Banking, insurance, identification and more are moving onto blockchain technology. Crypto is a technology shift, not only a price chart.</li>
+<li><b>The flywheel:</b> learn the active-income side → let the flow feed a business or businesses → turn profits into lasting assets (more blockchain investments, gold, silver) → that builds generational wealth → which feeds back into more building.</li>
+</ul></div>
+<div class="try"><b>Your first assignment</b><br>Get a notebook or personal journal. Everything in this course gets written <b>by hand</b> in it — wallet names, what each wallet is for, and (later) seed phrases. Also write one paragraph: <i>"What do I want to get out of this mentorship?"</i> Be specific.</div>
+<div class="tip"><b>Learn by building</b><br>Each lesson is hands-on. You will follow along, set up real tools, and keep your own records.</div>`,
+quiz:[
+{q:"According to the course, what is the main goal of learning this technology?",o:["Day-trading for quick spending money","Building a generational wealth flywheel for the future of finance","Collecting as many coins as possible","Avoiding all banks forever"],a:1,w:"The focus is generational wealth and the future of finance, not short-term spending money."},
+{q:"Which statement best matches the lesson's view of crypto?",o:["It is only a trading tool","It is a one-time course you finish and you're set","Banking, insurance and identification may run through blockchains, so it's bigger than trading","It only matters for meme coins"],a:2,w:"Finance functions are moving to blockchain tech, which is why it's more than a trading story."},
+{q:"In the flywheel, where does generational wealth feed back to?",o:["Into more building: businesses and lasting assets","Into a savings account only","Nowhere — it stops","Into advertising"],a:0,w:"The flywheel loops: flow → business → lasting assets → generational wealth → more building."},
+{q:"What tool do you need before touching any wallet?",o:["A hardware wallet","A notebook or journal for handwritten records","A trading bot","A credit card"],a:1,w:"Everything important gets handwritten in a notebook."}
+]},
+
+{ title:"2. What Crypto Really Is", html:`
+<h2>What Crypto Really Is</h2>
+<div class="card"><h3>There is no "coin"</h3>
+<p>There is no physical or digital coin sitting anywhere. Cryptocurrency is a <b>record of account</b>: a ledger that shows who holds how many units of a piece of software, where those units have traveled, and where they came from. When you buy crypto, you are buying a <b>part of a software or technology</b>, and your portion is measured in units (like shares).</p></div>
+<div class="card"><h3>Currencies (blockchains) vs. tokens</h3>
+<p><b>Currencies</b> are the main technologies that have their <b>own blockchain</b>. <b>Tokens</b> are the many projects built <b>on top of</b> another blockchain.</p>
+<table><tr><th>Blockchain (currency)</th><th>Examples of tokens that run on it</th></tr>
+<tr><td>Bitcoin</td><td>Stacks</td></tr>
+<tr><td>Ethereum</td><td>Chainlink, Brave's BAT token, Aave</td></tr>
+<tr><td>XRP Ledger</td><td>RLUSD</td></tr>
+<tr><td>Solana</td><td>Most meme coins</td></tr></table>
+<p>Four main currencies = four different blockchains. Each is its own ecosystem.</p></div>
+<div class="tip"><b>Analogy</b><br>Think of a blockchain as a country's road system and tokens as the businesses built along its roads.</div>
+<div class="try"><b>Journal exercise</b><br>Draw a four-column chart in your notebook: Bitcoin, Ethereum, XRP, Solana. Under each, list the tokens from the table above.</div>`,
+quiz:[
+{q:"What does a cryptocurrency fundamentally represent in this lesson?",o:["A physical coin stored by a bank","A record of account showing who holds how many units and where they've traveled","A promise from a government","A password"],a:1,w:"There is no coin anywhere; it is a record of account."},
+{q:"Which one is a token, not its own blockchain currency?",o:["Bitcoin","Solana","Chainlink","XRP"],a:2,w:"Chainlink runs on Ethereum."},
+{q:"RLUSD runs on which blockchain, per the lesson?",o:["Bitcoin","XRP","Solana","Ethereum only"],a:1,w:"The lesson lists RLUSD on the XRP blockchain."},
+{q:"Why do different blockchains need different wallets (generally)?",o:["Each blockchain/ecosystem has its own technology and its own respected wallets","Wallets are required by law","Only one wallet works on each phone","They don't"],a:0,w:"Each main technology has its own wallets, although many wallets are becoming multi-chain."}
+]},
+
+{ title:"3. Wallets & Keys", html:`
+<h2>Wallets: Hot, Cold &amp; Keys</h2>
+<div class="card"><h3>Hot vs. cold</h3>
+<ul><li><b>Hot wallets</b> are used day to day: Trust Wallet, MetaMask, Rabby, and others depending on the network.</li>
+<li><b>Cold wallets</b> are usually hardware wallets (Ledger, Trezor, BitKey) — but the real meaning of "cold" is simply <b>no 24-hour internet access</b>.</li></ul>
+<p>A wallet is like a trust or a box: a place to <b>park your assets</b> and prove access. It doesn't need to be open and running all the time. You only need 24-hour access if your style of investing needs it.</p></div>
+<div class="card"><h3>Public key vs. private key</h3>
+<ul><li><b>Public key / address</b> — like a routing number. It's how you get paid and how you're identified on the blockchain. Safe to share to receive funds.</li>
+<li><b>Private key</b> — much longer, unique to each account. It controls the funds. Never reveal it.</li>
+<li><b>Seed phrase (recovery phrase)</b> — usually 12 words (some wallets offer 24). It restores the wallet and everything derived from it.</li></ul></div>
+<div class="card"><h3>Many wallets, many ecosystems</h3>
+<p>If you go deeper — passive income, decentralized finance, self-banking — you will use several wallets across several networks. Today many wallets are becoming <b>interoperable</b> (a Solana wallet may hold some Bitcoin or Ethereum), but they still cater to their home blockchain.</p>
+<p><b>Trust Wallet</b> (mobile) is a multi-asset wallet Amir has used for years. Use the mobile app; avoid the desktop version.</p></div>`,
+quiz:[
+{q:"What does 'cold wallet' fundamentally mean?",o:["It's made of metal","It does not have 24-hour internet access","It's free","It only holds Bitcoin"],a:1,w:"A cold wallet is one without constant internet access; hardware wallets are the common example."},
+{q:"Which key works like a routing number you can share to receive funds?",o:["Private key","Seed phrase","Public key/address","Password"],a:2,w:"The public address identifies you and lets you be paid."},
+{q:"A wallet app is best compared to…",o:["A coin purse that holds actual coins","A box/trust that keeps access to assets recorded on the blockchain","A bank branch","A trading bot"],a:1,w:"Assets live on the blockchain; the wallet holds your access."},
+{q:"Which Trust Wallet version does the lesson recommend?",o:["Desktop","Mobile","Browser","Neither"],a:1,w:"Use the mobile version; avoid the desktop one."}
+]},
+
+{ title:"4. Seed Phrase Security", html:`
+<h2>Seed Phrase Security &amp; Scams</h2>
+<div class="warn"><b>The #1 rule</b><br><b>No one — no email, no company, no support agent, no website — will ever ask for your 12 (or 24) words.</b> If anything asks you to type them in to "verify", "secure" or "sign up", it is a scam. 100%. The only time you enter them is when <b>you</b> are restoring <b>your own</b> wallet on a new device.</div>
+<div class="card"><h3>How to store a seed phrase</h3>
+<ul>
+<li>Write it down with <b>pen and paper</b>. <b>Never</b> screenshot or photograph it.</li>
+<li>Number the words in order. Note whether the wallet used capital letters (some wallets are picky, some aren't).</li>
+<li>If you don't have time to write carefully, <b>stop and come back</b>. Never rush into a screenshot.</li>
+<li>In your notebook, label each one: <i>which wallet, what it's for, where the seed phrase is.</i></li>
+<li>Optional memory exercise: read your words aloud each morning. Within about 30 days you'll know them like a verse. (It's an exercise — still keep the written backup.)</li>
+</ul></div>
+<div class="card"><h3>Protecting the paper</h3>
+<p>Paper can burn, flood, or fade. Options shown in class: laminating the paper, <b>metal seed plates</b> you engrave or stamp, washer/nut-style plates that can hide in plain sight (the "James Bond" option), Hodler-style shields, and Ledger's metal and paper options. Look for fire-, water- and impact-resistant products from sellers you trust, and never photograph the finished plate either.</p></div>
+<div class="card"><h3>Your phone is not the backup</h3>
+<p>When you get a new phone, apps may move over — <b>wallet data does not</b>. The device does not hold your keys. Your 12 words restore the wallet, not your password. If you never wrote them down, the funds are gone. When a wallet asks "save this on the device?", answer no.</p></div>
+<div class="card"><h3>Passwords</h3>
+<p>A wallet password only protects that wallet on that device; the seed phrase is what truly owns the funds. Use a different password per site. Amir's memory trick: keep a personal ending (e.g. a phrase + numbers + symbol) and start each with the first three letters of the site, so no two passwords are identical.</p>
+<div class="warn"><b>Caution</b><br>Pattern passwords are easier to remember but easier to guess if one leaks. For anything holding real money, a password manager with unique random passwords is safer. Never sign up for a wallet with a social login (Google, etc.) — choose the recovery-phrase option instead.</div></div>
+<div class="warn"><b>Never do this on a recorded call</b><br>Viewing a private key in front of a camera is only OK with a throwaway wallet that holds nothing.</div>`,
+quiz:[
+{q:"A site emails you: 'security breach — send us your 12 words to verify.' What is it?",o:["A real security check","A scam, always","Only a scam if it's misspelled","Legit if it comes from an exchange"],a:1,w:"No one legitimate ever asks for your seed phrase."},
+{q:"When is it correct to type your seed phrase into a wallet?",o:["To sign up for a trading platform","When support asks","When you restore your own wallet on a new device","To claim a free airdrop"],a:2,w:"Only to restore your own wallet."},
+{q:"You upgrade your phone and move your apps. What happens to an unbacked wallet?",o:["Funds move automatically","The wallet data does not port over; without the seed phrase the account is lost","It asks your carrier","Nothing changes"],a:1,w:"Wallet data is not carried by the device; the seed phrase restores it."},
+{q:"Which is the safest way to record a seed phrase?",o:["Screenshot in your photos","Email it to yourself","Pen and paper (optionally on a metal plate), kept private","A text note titled 'Seed'"],a:2,w:"Handwritten/offline; never screenshots or digital copies."},
+{q:"What is the weakness of reusing one pattern across all passwords?",o:["It's too long","If one leaks, the others become guessable","Sites forbid it","None"],a:1,w:"A leaked pattern exposes your other passwords; use unique ones or a password manager."}
+]},
+
+{ title:"5. Web 3.0 & Browser Setup", html:`
+<h2>Web 3.0 &amp; Your Browser Setup</h2>
+<div class="card"><h3>The three webs</h3>
+<table><tr><th>Era</th><th>Feel</th><th>Who owns the data?</th></tr>
+<tr><td>Web 1.0</td><td>Dial-up, read-only (think AOL)</td><td>Site owners</td></tr>
+<tr><td>Web 2.0</td><td>MySpace, blogs, uploads, chat</td><td>The platform owns what you upload</td></tr>
+<tr><td>Web 3.0</td><td>Blockchain-based internet; everything before, plus ownership</td><td><b>You</b></td></tr></table></div>
+<div class="card"><h3>Set up Brave with one profile per blockchain</h3>
+<p>Brave is a crypto-native browser. Organize by giving <b>each blockchain its own browser profile</b> so wallets don't get mixed up.</p>
+<ol>
+<li>Download Brave at <code>brave.com</code>.</li>
+<li>Menu (three lines, top right) → Settings → Search engine. Pick the search engine you prefer for normal windows.</li>
+<li>Menu → <b>More tools → Add new profile</b>. Name it for the ecosystem (e.g. "Ethereum ecosystem") and pick a color.</li>
+<li>Install each wallet's extension from the Chrome Web Store with <b>Add to Brave → Add extension</b>.</li>
+<li>Click the puzzle-piece icon and <b>pin</b> the wallet.</li>
+</ol>
+<div class="tip"><b>Tip</b><br>If your computer's software is old and Brave won't update, work with what you have and plan an upgrade later.</div></div>`,
+quiz:[
+{q:"In Web 2.0, who effectively owns the pictures you upload?",o:["You","The platform","The blockchain","Nobody"],a:1,w:"Web 2.0 lets you interact, but the platform owns the data."},
+{q:"What is the big change in Web 3.0?",o:["It's faster dial-up","Blockchain-based; you own your data","It removes images","It's only for banks"],a:1,w:"Web 3.0 is blockchain-based and gives ownership to the user."},
+{q:"Why use a separate Brave profile for each blockchain?",o:["Brave requires it","Keeps each ecosystem's wallets organized and separate","It makes coins cheaper","It hides your IP"],a:1,w:"One profile per ecosystem keeps things organized."},
+{q:"After adding an extension, what should you do so it's easy to open?",o:["Delete it","Pin it with the puzzle-piece menu","Screenshot it","Restart the computer"],a:1,w:"Click the puzzle piece and pin the wallet."}
+]},
+
+{ title:"6. Wallet Lab", html:`
+<h2>Wallet Lab: One Ecosystem, One Wallet</h2>
+<p>Follow these in order, each in its <b>own Brave profile</b>. The steps are the same every time: <b>create wallet → choose recovery phrase (never Google/social login) → write down the words → verify → back up → label in your notebook.</b></p>
+<table>
+<tr><th>Ecosystem</th><th>Wallet</th><th>Site</th><th>Notes from class</th></tr>
+<tr><td>Bitcoin</td><td>Xverse</td><td>Xverse (Chrome extension)</td><td>Decline optional data collection. After creating it, use <b>Backup</b> to reveal your seed phrase — it may not prompt you automatically.</td></tr>
+<tr><td>Ethereum / EVM</td><td>Rabby</td><td><code>rabby.io</code></td><td>EVM = Ethereum Virtual Machine. One phrase, many accounts.</td></tr>
+<tr><td>XRP</td><td>Crossmark</td><td><code>crossmark.io</code></td><td>Choose mnemonic phrase; offers 12 or 24 words. Write the first 12, then the next 12.</td></tr>
+<tr><td>Solana</td><td>Phantom</td><td><code>phantom.com</code></td><td>Choose recovery phrase, not email. Beware the meme-coin ads inside the app.</td></tr>
+<tr><td>Stellar (XLM)</td><td>Varial (formerly Freighter)</td><td>Chrome Web Store</td><td>Words may be shown un-numbered; keep the exact order.</td></tr>
+<tr><td>Sui</td><td>Slush</td><td><code>slush.app</code></td><td>Choose passphrase; skip phone/email. Decide if password is required for transactions.</td></tr>
+</table>
+<div class="card"><h3>Starter ecosystems</h3>
+<p>There are hundreds of ecosystems. In the mentorship the focus is roughly five to seven main ones. Others mentioned for later: Cardano, NEAR, Chainlink, Hyperliquid and the <b>privacy sector</b>.</p></div>
+<div class="warn"><b>Practice with nothing in them</b><br>These first wallets are for learning. Don't put real money in until you've backed up, verified, and practiced restoring.</div>
+<div class="try"><b>Checklist</b><br>For each wallet: ☐ profile created ☐ extension pinned ☐ words written &amp; verified ☐ notebook labeled.</div>`,
+quiz:[
+{q:"Which wallet is the recommended Bitcoin wallet in this lesson?",o:["Phantom","Xverse","Rabby","Slush"],a:1,w:"Xverse for Bitcoin."},
+{q:"Which wallet is used for Solana?",o:["Crossmark","Slush","Phantom","Varial"],a:2,w:"Phantom is the Solana wallet."},
+{q:"At sign-up, which option should you always choose?",o:["Continue with Google","Recovery phrase / seed phrase","Email only","Skip backup"],a:1,w:"Avoid social login; use the recovery phrase."},
+{q:"What does EVM stand for?",o:["Easy Value Market","Ethereum Virtual Machine","External Vault Manager","Encrypted Verified Money"],a:1,w:"EVM = Ethereum Virtual Machine."},
+{q:"Which wallet for Sui?",o:["Slush","Xverse","Crossmark","Rabby"],a:0,w:"Slush for Sui."}
+]},
+
+{ title:"7. Accounts & Organization", html:`
+<h2>Accounts, Keys &amp; Organizing Your Money</h2>
+<div class="card"><h3>One seed phrase, many accounts</h3>
+<p>Wallets like Rabby let one seed phrase create many accounts (the demo showed up to 50). Each account has its <b>own public address</b> and <b>own private key</b>, but the <b>same 12 words own them all</b>. Unused accounts don't matter until you use them.</p></div>
+<div class="card"><h3>Why separate accounts?</h3>
+<p>Keep investments from co-mingling. Example setup:</p>
+<ul><li>Account 1 — foundation / savings</li><li>Account 2 — options</li><li>Account 3 — futures</li><li>Account 4 — meme coins (highest risk)</li></ul>
+<p>If a scam website drains Account 4 because you approved it, the other accounts are untouched — <b>unless</b> you typed in the 12 words, which exposes all of them.</p>
+<h3>Family structure</h3>
+<p>Account 1 = head of household to monitor, Account 2 = mom, Account 3+ = each child oldest to youngest. Everyone operates independently; the household account can still see the whole picture.</p></div>
+<div class="card"><h3>Exporting one account</h3>
+<p>You can export a single account's <b>private key</b> instead of the whole seed phrase: open the wallet, click the account name/address at the top, open its menu, and choose <b>Backup private key</b> (password required). The private key is far longer than the public address. Do this only in private on a trusted device.</p></div>
+<div class="try"><b>Practice</b><br>Rename two accounts in a wallet (for example "Foundation" and "Spending") and write the purpose of each in your notebook.</div>`,
+quiz:[
+{q:"How many seed phrases control all accounts from one Rabby wallet?",o:["One per account","One for the whole wallet","Two","Fifty"],a:1,w:"One seed phrase owns every account derived from it."},
+{q:"A scam drains Account 4 because you approved a bad site. What's affected?",o:["All accounts always","Only Account 4, unless you gave away the 12 words","Nothing","The browser only"],a:1,w:"Approval affects that account; giving the seed phrase exposes all."},
+{q:"Why split money across accounts?",o:["Required by law","To keep strategies from co-mingling and limit damage","To get better prices","To avoid backups"],a:1,w:"Separation limits risk and keeps things organized."},
+{q:"How does a private key compare to a public address?",o:["Much longer and must stay secret","Identical","Shorter and public","Same as the password"],a:0,w:"The private key is longer and secret; the public address is shareable."}
+]},
+
+{ title:"8. Tools & Next Steps", html:`
+<h2>Tools &amp; Next Steps</h2>
+<div class="card"><h3>TradingView</h3>
+<p>Charting platform at <code>tradingview.com</code>. A free tier exists but is limited. Paid plans are discounted around Black Friday, and can often be renewed every Black Friday, so waiting for the sale is the smart move.</p></div>
+<div class="card"><h3>Your headquarters</h3>
+<p>The Degen Desk is your "battle station": it gathers tools in one place. Explore it, work through its course, and watch the curated videos on <b>Degen Cinema</b>. The content there was chosen to match what you're learning and to build the right mindset around distributed ledger technology and peer-to-peer finance.</p></div>
+<div class="card"><h3>Blockchain vs. exchanges</h3>
+<p>There have been hacks of exchanges, but the underlying blockchains themselves haven't been broken. Keep that difference in mind. Governments and big banks may launch their own regulated coins; the real appeal of the self-custody systems you're building is control.</p></div>
+<div class="card"><h3>What comes next in the mentorship</h3>
+<ul><li>Funding a wallet with a small amount and using the technology hands-on</li><li>Different ways to spend crypto, including cards</li><li>Privacy-sector coins</li><li>How to evaluate investments</li></ul></div>
+<div class="try"><b>Before the next session</b><br>1) Finish all wallet setups and verify each seed phrase is saved. 2) Explore the Degen Desk and Cinema. 3) Write your questions in your notebook.</div>`,
+quiz:[
+{q:"When is a good time to buy a paid TradingView plan?",o:["Never","Around Black Friday sales","Only monthly","Only at year end"],a:1,w:"Black Friday pricing is the best deal."},
+{q:"Have blockchains themselves been hacked, per the lesson?",o:["Yes, constantly","No — exchanges have been hacked, not the blockchain itself","Only Bitcoin","Only Solana"],a:1,w:"Exchange hacks happened; the blockchain itself has not been compromised."},
+{q:"What is the Degen Desk described as?",o:["A bank","Your headquarters/battle station for tools and learning","A hardware wallet","A password manager"],a:1,w:"It's your headquarters."},
+{q:"What should you have done before the next session?",o:["Buy a car","Finish wallet setups with verified backups and write your questions","Share your seed phrase with your mentor","Delete everything"],a:1,w:"Set up and back up wallets, then bring questions."}
+]}
+];
+
+const finalQ = [
+{q:"Which best describes cryptocurrency?",o:["Digital coins stored in your phone","A record of account on a blockchain","Cash","A bank deposit"],a:1,w:"Record of account."},
+{q:"Which is a token that runs on Ethereum?",o:["Bitcoin","Chainlink","XRP","Solana"],a:1,w:"Chainlink runs on Ethereum."},
+{q:"Which wallet type has no 24-hour internet access?",o:["Hot","Cold","Custodial","Exchange"],a:1,w:"Cold."},
+{q:"Who may legitimately ask for your seed phrase?",o:["Support staff","Exchanges","Nobody","Your mentor"],a:2,w:"Nobody."},
+{q:"What should you do when moving to a new phone?",o:["Rely on the app moving over","Restore with the written seed phrase","Email yourself the keys","Do nothing"],a:1,w:"Restore with the seed phrase."},
+{q:"Which is the Solana wallet?",o:["Phantom","Rabby","Xverse","Crossmark"],a:0,w:"Phantom."},
+{q:"Why use one Brave profile per blockchain?",o:["Organization and separation","Lower fees","Tax reasons","Speed"],a:0,w:"Organization."},
+{q:"Web 3.0 is distinguished by…",o:["Dial-up speed","User ownership of data via blockchain","More ads","Less security"],a:1,w:"Ownership."},
+{q:"One seed phrase in Rabby owns…",o:["Only the first account","All accounts derived from it","None","Only tokens"],a:1,w:"All derived accounts."},
+{q:"Best way to store a seed phrase?",o:["Screenshot","Cloud notes","Handwritten/metal, offline","Social media DM"],a:2,w:"Offline handwritten/metal."},
+{q:"When should you buy a TradingView paid plan?",o:["Any random day","Around Black Friday","Never","Only on weekends"],a:1,w:"Black Friday."},
+{q:"The 'flywheel' mindset is mainly about…",o:["Quick flips","Building generational wealth through repeated reinvestment","Hiding money","Avoiding learning"],a:1,w:"Generational wealth."}
+];
+
+/* ====== STATE ====== */
+const state = { cur:0, scores:{}, finalScore:null, name:"", email:"" };
+const nav = document.getElementById('nav'), main = document.getElementById('main');
+
+function buildNav(){
+  nav.innerHTML="";
+  const items = sections.map((s,i)=>({l:s.title,i}));
+  items.push({l:"Final Exam",i:sections.length});
+  items.push({l:"Certificate",i:sections.length+1});
+  items.forEach(it=>{
+    const b=document.createElement('button');b.textContent=it.l;
+    if(it.i===state.cur)b.classList.add('active');
+    if(it.i<sections.length && state.scores[it.i]!==undefined)b.classList.add('done');
+    if(it.i===sections.length && state.finalScore!==null)b.classList.add('done');
+    b.onclick=()=>go(it.i);nav.appendChild(b);
+  });
+  const done=Object.keys(state.scores).length+(state.finalScore!==null?1:0);
+  document.getElementById('prog').style.width=(done/(sections.length+1)*100)+'%';
+}
+function go(i){state.cur=i;render();window.scrollTo(0,0);}
+
+function quizHTML(qs,pre){
+  return qs.map((q,qi)=>`<div class="q" data-qi="${qi}"><p>${qi+1}. ${q.q}</p>`+
+    q.o.map((o,oi)=>`<label><input type="radio" name="${pre}${qi}" value="${oi}"> ${o}</label>`).join('')+
+    `<div class="why">${q.w}</div></div>`).join('');
+}
+function gradeQuiz(qs,pre){
+  let right=0,answered=0;
+  qs.forEach((q,qi)=>{
+    const box=main.querySelector(`.q[data-qi="${qi}"]`);
+    const sel=box.querySelector('input:checked');
+    const labels=box.querySelectorAll('label');
+    labels.forEach(l=>l.classList.remove('right','wrong'));
+    if(sel){answered++;const v=+sel.value;
+      if(v===q.a){right++;labels[v].classList.add('right');}
+      else{labels[v].classList.add('wrong');labels[q.a].classList.add('right');}
+    }
+    box.querySelector('.why').style.display='block';
+  });
+  return {right,answered,pct:Math.round(right/qs.length*100)};
+}
+
+function render(){
+  buildNav();
+  const n=sections.length;
+  if(state.cur<n){
+    const s=sections[state.cur];
+    main.innerHTML=s.html+`<div class="card"><h3>Section ${state.cur+1} Quiz</h3>${quizHTML(s.quiz,'s')}
+      <button class="main" id="sub">Submit Quiz</button><span id="res"></span></div>
+      <div>${state.cur>0?'<button class="main ghost" id="prev">← Back</button>':''}<button class="main" id="next">Next →</button></div>`;
+    document.getElementById('sub').onclick=()=>{
+      const r=gradeQuiz(s.quiz,'s');
+      if(r.answered<s.quiz.length){document.getElementById('res').innerHTML=` <b style="color:var(--bad)">Answer all questions first.</b>`;return;}
+      state.scores[state.cur]=r.pct;buildNav();
+      document.getElementById('res').innerHTML=` <span class="score">${r.pct}%</span> (${r.right}/${s.quiz.length}) ${r.pct>=PASS?'✅ Passed':'— review the lesson and retake by reloading this section'}`;
+    };
+    document.getElementById('next').onclick=()=>go(state.cur+1);
+    const p=document.getElementById('prev'); if(p)p.onclick=()=>go(state.cur-1);
+  } else if(state.cur===n){
+    main.innerHTML=`<h2>Final Exam</h2><p>${finalQ.length} questions covering the whole course.</p><div class="card">${quizHTML(finalQ,'f')}
+      <button class="main" id="sub">Submit Final</button><span id="res"></span></div>
+      <button class="main ghost" id="prev">← Back</button>`;
+    document.getElementById('sub').onclick=()=>{
+      const r=gradeQuiz(finalQ,'f');
+      if(r.answered<finalQ.length){document.getElementById('res').innerHTML=` <b style="color:var(--bad)">Answer all questions first.</b>`;return;}
+      state.finalScore=r.pct;buildNav();
+      document.getElementById('res').innerHTML=` <span class="score">${r.pct}%</span> (${r.right}/${finalQ.length}) <button class="main" id="tocert">Go to Certificate →</button>`;
+      document.getElementById('tocert').onclick=()=>go(n+1);
+    };
+    document.getElementById('prev').onclick=()=>go(n-1);
+  } else { renderCert(); }
+}
+
+function overall(){
+  const vals=sections.map((_,i)=>state.scores[i]).concat([state.finalScore]);
+  return Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+}
+function renderCert(){
+  const ready=sections.every((_,i)=>state.scores[i]!==undefined)&&state.finalScore!==null;
+  if(!ready){
+    const missing=sections.map((s,i)=>state.scores[i]===undefined?s.title:null).filter(Boolean);
+    if(state.finalScore===null)missing.push("Final Exam");
+    main.innerHTML=`<h2>Certificate</h2><div class="card"><p>Finish every quiz and the final exam to unlock your certificate.</p><p><b>Still to do:</b><br>${missing.join('<br>')}</p></div>`;return;
+  }
+  const ov=overall();
+  if(ov<PASS){main.innerHTML=`<h2>Almost there</h2><div class="card"><p>Your overall grade is <span class="score">${ov}%</span>. You need ${PASS}% to earn the certificate. Review the sections with the lowest scores and retake them.</p></div>`;return;}
+  main.innerHTML=`<h2 class="noprint">Congratulations!</h2>
+  <div class="card noprint"><p>Type your name exactly as you want it on the certificate (and your email so we can reach you).</p>
+  <p><input type="text" id="nm" placeholder="Full name" value="${state.name}"></p>
+  <p><input type="email" id="em" placeholder="Email (optional)" value="${state.email}"></p>
+  <button class="main" id="mk">Create Certificate &amp; Send Grades</button> <span id="st"></span></div>
+  <div id="cert" class="hide"></div>
+  <p class="noprint"><button class="main ghost hide" id="pr" onclick="window.print()">Print / Save as PDF</button></p>`;
+  document.getElementById('mk').onclick=async()=>{
+    const nm=document.getElementById('nm').value.trim();
+    if(!nm){document.getElementById('st').innerHTML=' <b style="color:var(--bad)">Please enter your name.</b>';return;}
+    state.name=nm;state.email=document.getElementById('em').value.trim();
+    const d=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+    const c=document.getElementById('cert');c.classList.remove('hide');document.getElementById('pr').classList.remove('hide');
+    c.innerHTML=`<p class="sm">BLOCK WALL STREET</p><h1>Certificate of Completion</h1>
+      <p>This certifies that</p><h2>${nm.replace(/</g,'&lt;')}</h2>
+      <p>has successfully completed</p><h3 style="color:#0a1128;font-size:2rem">Crypto Foundations: Wallets, Keys &amp; Ecosystems</h3>
+      <p>with an overall grade of <b>${ov}%</b></p><p class="sm">${d}</p>
+      <p class="sm">Block Wall Street · Chicago, IL · blockwallstreet.biz</p>`;
+    const lines=sections.map((s,i)=>`${s.title}: ${state.scores[i]}%`).join('\n')+`\nFinal Exam: ${state.finalScore}%\nOVERALL: ${ov}%`;
+    const st=document.getElementById('st');
+    try{
+      const fd=new FormData();
+      fd.append('access_key',WEB3FORMS_KEY);
+      fd.append('subject','Course Completed: Crypto Foundations — '+nm);
+      fd.append('from_name','BWS Course Grades');
+      fd.append('Student',nm);fd.append('Student Email',state.email||'(not given)');
+      fd.append('Date',d);fd.append('Grades',lines);
+      if(state.email)fd.append('replyto',state.email);
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd});
+      const j=await r.json();
+      st.innerHTML=j.success?' ✅ Your grades were sent to Block Wall Street.':' ⚠️ Certificate is ready, but grades did not send. Please screenshot this page and send it to your mentor.';
+    }catch(e){st.innerHTML=' ⚠️ Certificate is ready, but grades did not send. Please screenshot this page and send it to your mentor.';}
+  };
+}
+render();
+</script>
+</body>
+</html>
